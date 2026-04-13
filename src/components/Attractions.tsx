@@ -44,9 +44,9 @@ export default function Attractions() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
-    <section id="attractions" className="py-32 bg-secondary/30 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+    <section className="relative h-screen w-full flex items-center justify-center bg-secondary/30 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 w-full">
+        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
           <div>
             <motion.span
               initial={{ opacity: 0, y: 10 }}
@@ -54,32 +54,37 @@ export default function Attractions() {
               viewport={{ once: true }}
               className="text-accent text-sm font-bold uppercase tracking-[0.4em] mb-4 block"
             >
-              Beyond Shopping
+              Unrivaled Entertainment
             </motion.span>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-4xl md:text-7xl font-black tracking-tight"
+              className="text-4xl md:text-7xl font-black tracking-tight leading-tight uppercase"
             >
-              ICONIC <br />
-              <span className="text-accent">ATTRACTIONS</span>
+              BEYOND SHOPPING: <br />
+              <span className="text-accent">A MAGNETIC ECOSYSTEM</span>
             </motion.h2>
           </div>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-foreground/40 max-w-sm mb-4 font-medium uppercase tracking-[0.1em] text-xs leading-relaxed"
-          >
-            We don&apos;t just sell products; we create memories that last forever 
-            for over 100 million visitors every year.
-          </motion.p>
+          <div className="flex flex-col items-end gap-6">
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="text-foreground/40 max-w-sm mb-0 font-medium uppercase tracking-[0.1em] text-xs leading-relaxed text-right font-bold"
+            >
+              We create memories that last forever 
+              for over 100 million visitors every year, driving multi-hour dwell times.
+            </motion.p>
+            <button className="bg-accent text-background px-8 py-3 rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-white transition-all">
+              Sponsorship Opportunities
+            </button>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 h-[600px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 h-[500px]">
           {mallAttractions.map((item, i) => (
             <motion.div
               key={item.title}

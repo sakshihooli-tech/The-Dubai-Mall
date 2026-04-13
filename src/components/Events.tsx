@@ -30,22 +30,21 @@ const venues = [
 
 export default function Events() {
   return (
-    <section id="events" className="py-32 bg-background relative border-t border-white/5">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
+    <section className="relative h-screen w-full flex items-center justify-center bg-background overflow-hidden border-t border-white/5">
+      <div className="max-w-7xl mx-auto px-6 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
           <div className="lg:col-span-5">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="sticky top-32"
             >
               <span className="text-accent text-sm font-bold uppercase tracking-[0.4em] mb-4 block">
                 A Global Stage
               </span>
-              <h2 className="text-4xl md:text-6xl font-black mb-8 leading-[1.1]">
-                PARTNER ON <br />
-                <span className="text-accent">GRAND SCALE</span>
+              <h2 className="text-4xl md:text-6xl font-black mb-8 leading-[1.1] uppercase">
+                A PLATFORM FOR <br />
+                <span className="text-accent">WORLD-CLASS EXPERIENCES</span>
               </h2>
               <p className="text-lg text-foreground/60 mb-12 font-medium">
                 The Dubai Mall offers unparalleled opportunities for brands to 
@@ -75,7 +74,7 @@ export default function Events() {
             </motion.div>
           </div>
 
-          <div className="lg:col-span-7 space-y-8">
+          <div className="lg:col-span-7 space-y-6">
             {venues.map((venue, i) => (
               <motion.div
                 key={venue.name}
@@ -83,7 +82,7 @@ export default function Events() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.2 }}
-                className="group relative h-64 rounded-2xl overflow-hidden border border-white/10"
+                className="group relative h-48 rounded-2xl overflow-hidden border border-white/10"
               >
                 <div className="absolute inset-0 z-0">
                   <VideoBackground src={venue.video} poster={venue.image} overlayOpacity={0.6} />
@@ -93,11 +92,11 @@ export default function Events() {
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                       <span className="text-accent text-[10px] font-black uppercase tracking-[0.3em] block mb-1">{venue.type}</span>
-                      <h3 className="text-2xl font-black text-white uppercase">{venue.name}</h3>
+                      <h3 className="text-xl font-black text-white uppercase">{venue.name}</h3>
                     </div>
                     <div className="text-right">
                       <span className="text-white/40 text-[10px] uppercase font-bold block">Capacity</span>
-                      <span className="text-xl font-bold text-white">{venue.capacity}</span>
+                      <span className="text-lg font-bold text-white">{venue.capacity}</span>
                     </div>
                   </div>
                 </div>
